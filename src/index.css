@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F8F5EE;
+    color: #1F1C18;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 105, 85, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 105, 85, 0.45);
+}
+
+/* Historical Atlas warm cartographic tone filter */
+.atlas-map-parchment .leaflet-tile-pane {
+  filter: sepia(0.24) saturate(0.84) contrast(1.03) brightness(0.99);
+}
+
+/* Custom Leaflet popup styling */
+.ecclesia-popup .leaflet-popup-content-wrapper {
+  background: #FCF9F2;
+  color: #1F1C18;
+  border: 1px solid #DFD5C3;
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(28, 22, 14, 0.18);
+  padding: 0;
+  overflow: hidden;
+}
+
+.ecclesia-popup .leaflet-popup-content {
+  margin: 0;
+  width: auto !important;
+}
+
+.ecclesia-popup .leaflet-popup-tip {
+  background: #FCF9F2;
+  border: 1px solid #DFD5C3;
+}
+
+.ecclesia-tooltip {
+  background: rgba(28, 24, 20, 0.92) !important;
+  color: #FAF6ED !important;
+  border: 1px solid rgba(200, 155, 60, 0.45) !important;
+  border-radius: 7px !important;
+  padding: 4px 9px !important;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+.ecclesia-tooltip::before {
+  border-top-color: rgba(28, 24, 20, 0.92) !important;
+}
+
+@keyframes ecclesiaPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.marker-pulse-ring {
+  animation: ecclesiaPulse 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
